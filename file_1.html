@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Matematika: Persamaan Garis Lurus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+/* =====================================================
+   STYLE - Media Pembelajaran Persamaan Garis Lurus
+   ===================================================== */
+
+/* ---------- 1. VARIABEL WARNA ---------- */
+:root {
+    --warna-utama: #2f6b4f;
+    --warna-utama-gelap: #1f4a36;
+    --warna-latar: #f6efdf;
+    --warna-kartu: #fffaf0;
+    --warna-teks: #3b2f22;
+    --warna-teks-lembut: #85735c;
+    --warna-garis: #e3d5b8;
+    --warna-rumus: #f3e9d0;
+    --warna-contoh: #fdf1d3;
+    --warna-contoh-garis: #d9a441;
+    --radius: 18px;
+    --bayangan: 0 4px 16px rgba(92, 70, 30, 0.10);
+}
+
+/* ---------- 2. RESET & DASAR ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+}
+
+body {
+    font-family: "Nunito", "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--warna-teks);
+    background-color: var(--warna-latar);
+}
+
+/* ---------- 3. KARTU ---------- */
+main {
+    padding-top: 28px;
+    padding-bottom: 28px;
+}
+
+.kartu {
+    background-color: var(--warna-kartu);
+    border-radius: var(--radius);
+    border: 1px solid var(--warna-garis);
+    box-shadow: none;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+}
+
+.kartu h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.5rem;
+    color: var(--warna-utama-gelap);
+    padding-bottom: 0;
+    margin-bottom: 16px;
+    border-bottom: 0;
+    display: block;
+}
+
+.kartu h3 {
+    font-size: 1.15rem;
+    margin: 22px 0 8px;
+}
+
+.kartu p {
+    margin-bottom: 10px;
+}
+
+.kartu ul,
+.kartu ol {
+    padding-left: 24px;
+    margin-bottom: 10px;
+}
+
+.kartu li {
+    margin-bottom: 6px;
+}
+
+h1, h2 {
+    font-family: "Fraunces", Georgia, serif;
+}
+
+/* ---------- 4. KOTAK RUMUS ---------- */
+.rumus {
+    background-color: var(--warna-rumus);
+    border-left: 5px solid var(--warna-utama);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 12px 0 16px;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+    overflow-x: auto;
+}
+
+/* ---------- 5. TABEL ---------- */
+.tabel-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th,
+td {
+    padding: 10px 14px;
+    border: 1px solid var(--warna-garis);
+}
+
+thead th {
+    background-color: var(--warna-utama);
+    color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--warna-latar);
+}
+
+tbody tr:hover {
+    background-color: var(--warna-rumus);
+}
+
+/* ---------- 6. JENIS GRADIEN (TAG) ---------- */
+.daftar-jenis {
+    list-style: none;
+    padding-left: 0 !important;
+}
+
+.daftar-jenis li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--warna-garis);
+}
+
+.tag {
+    min-width: 120px;
+    padding: 2px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.tag-hijau { background-color: #dcfce7; color: #166534; }
+.tag-merah { background-color: #fee2e2; color: #991b1b; }
+.tag-biru  { background-color: #dbeafe; color: #1e40af; }
+.tag-abu   { background-color: #e2e8f0; color: #334155; }
+
+/* ---------- 7. CONTOH SOAL ---------- */
+.contoh {
+    background-color: var(--warna-contoh);
+    border-left: 5px solid var(--warna-contoh-garis);
+    border-radius: 8px;
+    padding: 4px 20px 12px;
+    margin-bottom: 18px;
+}
+
+.penyelesaian {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--warna-teks-lembut);
+}
+
+.solusi {
+    border-top: 1px dashed var(--warna-contoh-garis);
+    padding-top: 8px;
+}
+
+.btn-solusi {
+    margin: 4px 0 10px;
+}
+
+/* ---------- 8. FORM & INPUT ---------- */
+.input-group {
+    margin: 10px 0;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.input-group input {
+    width: 100%;
+    max-width: 360px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 2px solid var(--warna-garis);
+    border-radius: 8px;
+    background: #fffdf7;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--warna-utama);
+    box-shadow: 0 0 0 3px rgba(47, 107, 79, 0.15);
+}
+
+.feedback-soal {
+    margin-top: 8px;
+    border-radius: 4px;
+}
+
+/* ---------- 9. HEADER & NAVIGASI ---------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 28px;
+    background: rgba(255, 250, 240, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--warna-garis);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--warna-utama-gelap);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.brand span {
+    font-family: "Fraunces", Georgia, serif;
+}
+
+#sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-left: auto;
+}
+
+#sidebar a {
+    padding: 8px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .93rem;
+    color: var(--warna-teks-lembut);
+    transition: background-color .2s, color .2s;
+}
+
+#sidebar a:hover {
+    background: var(--warna-rumus);
+    color: var(--warna-teks);
+}
+
+#sidebar a.aktif {
+    background: var(--warna-utama);
+    color: #fffaf0;
+}
+
+#menu-btn {
+    display: none;
+    margin-left: auto;
+    border: 0;
+    background: var(--warna-rumus);
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--warna-teks);
+}
+
+.content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 24px;
+}
+
+.judul-halaman {
+    margin-bottom: 18px;
+    border-left: 6px solid var(--warna-contoh-garis);
+    padding-left: 16px;
+}
+
+.judul-halaman h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--warna-utama-gelap);
+}
+
+.judul-halaman p {
+    color: var(--warna-teks-lembut);
+    margin: 0;
+}
+
+/* ---------- 10. BERANDA ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 22px;
+    padding: 12px 0;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 4.6vw, 3.1rem);
+    line-height: 1.12;
+    color: var(--warna-utama-gelap);
+    margin-bottom: 14px;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    color: var(--warna-teks-lembut);
+    margin-bottom: 22px;
+    max-width: 460px;
+}
+
+.aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hero-gbr {
+    width: 100%;
+    height: auto;
+}
+
+.dua-kolom {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+    margin-bottom: 8px;
+}
+
+.mini {
+    margin: 0;
+}
+
+.mini h3 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    color: var(--warna-utama-gelap);
+}
+
+.kutip {
+    display: flex;
+    align-items: center;
+    background: var(--warna-contoh);
+    border-color: var(--warna-contoh-garis);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+.kutip p {
+    margin: 0;
+}
+
+.baris-progres {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.baris-progres p {
+    margin: 0;
+    font-weight: 700;
+}
+
+.ring {
+    --p: 0;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: conic-gradient(var(--warna-utama) calc(var(--p) * 1%), #eadfc6 0);
+}
+
+.ring span {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--warna-kartu);
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.judul-bagian {
+    margin: 26px 0 12px;
+    font-size: 1.4rem;
+    color: var(--warna-utama-gelap);
+}
+
+.ubin {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.ubin a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    background: var(--warna-kartu);
+    border: 1px solid var(--warna-garis);
+    border-bottom: 5px solid var(--warna-contoh-garis);
+    text-decoration: none;
+    color: var(--warna-teks);
+    transition: transform .2s, border-color .2s;
+}
+
+.ubin a:hover {
+    transform: translateY(-3px);
+    border-bottom-color: var(--warna-utama);
+}
+
+.ubin b {
+    font-size: 1.05rem;
+    color: var(--warna-utama-gelap);
+}
+
+.ubin span {
+    font-size: .9rem;
+    color: var(--warna-teks-lembut);
+}
+
+/* ---------- 11. TOMBOL ---------- */
+.btn {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 9px 20px;
+    border: 2px solid var(--warna-utama);
+    border-radius: 12px;
+    background: var(--warna-utama);
+    color: #fffaf0;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+    background: var(--warna-utama-gelap);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-sekunder {
+    background: transparent;
+    color: var(--warna-utama);
+}
+
+.btn-sekunder:hover {
+    background: var(--warna-rumus);
+}
+
+.btn-besar {
+    padding: 12px 24px;
+    font-size: 1rem;
+}
+
+.btn-kecil {
+    padding: 6px 16px;
+    font-size: .85rem;
+    margin-top: 6px;
+}
+
+.btn:focus-visible,
+#sidebar a:focus-visible,
+.ubin a:focus-visible,
+#menu-btn:focus-visible {
+    outline: 3px solid var(--warna-contoh-garis);
+    outline-offset: 2px;
+}
+
+.aksi-latihan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.skor {
+    margin-top: 12px;
+    color: var(--warna-teks-lembut);
+}
+
+/* ---------- 12. LATIHAN & LAPORAN ---------- */
+#laporan-kirim {
+    margin-top: 16px;
+}
+
+#teks-laporan {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: .92rem;
+    border: 2px solid var(--warna-garis);
+    border-radius: 8px;
+    background: #ffffff;
+    resize: vertical;
+}
+
+/* ---------- 13. GRAFIK INTERAKTIF ---------- */
+[hidden] {
+    display: none !important;
+}
+
+.tab {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.tab-btn {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border: 2px solid var(--warna-garis);
+    border-radius: 999px;
+    background: #fffdf7;
+    color: var(--warna-teks-lembut);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.tab-btn:hover {
+    border-color: var(--warna-utama);
+    color: var(--warna-utama);
+}
+
+.tab-btn.aktif {
+    background-color: var(--warna-utama);
+    border-color: var(--warna-utama);
+    color: #ffffff;
+}
+
+.panel {
+    background-color: var(--warna-latar);
+    border-radius: 8px;
+    padding: 14px 18px;
+}
+
+.kartu .panel p {
+    margin: 0;
+}
+
+.kontrol {
+    margin-bottom: 12px;
+}
+
+.kontrol:last-child {
+    margin-bottom: 0;
+}
+
+.kontrol label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.kontrol output {
+    color: var(--warna-utama);
+    font-weight: 700;
+}
+
+.kontrol input[type="range"] {
+    width: 100%;
+    accent-color: var(--warna-utama);
+}
+
+#grafik-svg {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    margin: 16px auto;
+    background-color: #fffaf0;
+    border: 2px solid var(--warna-garis);
+    border-radius: 8px;
+    touch-action: none;
+}
+
+#grafik-svg.mode-titik {
+    cursor: grab;
+}
+
+.kisi         { stroke: #e2e8f0; stroke-width: 1; }
+.sumbu        { stroke: #334155; stroke-width: 2; }
+.label-sumbu  { font-size: 12px; fill: #64748b; }
+.nama-sumbu   { font-size: 15px; font-weight: bold; font-style: italic; fill: #334155; }
+.garis-grafik { stroke: #2f6b4f; stroke-width: 3.5; stroke-linecap: round; }
+.bantu        { stroke: #f59e0b; stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.label-bantu  { font-size: 13px; font-weight: 600; fill: #b45309; }
+.titik-a      { fill: #2563eb; stroke: #ffffff; stroke-width: 2; }
+.titik-b      { fill: #dc2626; stroke: #ffffff; stroke-width: 2; }
+.titik-c      { fill: #16a34a; stroke: #ffffff; stroke-width: 2; }
+.label-titik  { font-size: 14px; font-weight: bold; fill: #1e293b; }
+
+/* ---------- 14. KUIS ---------- */
+.kuis-soal {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    background-color: var(--warna-rumus);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 14px 0;
+}
+
+.kuis-input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.kuis-input label {
+    width: 100%;
+    font-weight: 600;
+}
+
+.kuis-input input {
+    flex: 1 1 200px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 2px solid var(--warna-garis);
+    border-radius: 8px;
+    background: #fffdf7;
+}
+
+.kuis-input input:focus {
+    outline: none;
+    border-color: var(--warna-utama);
+    box-shadow: 0 0 0 3px rgba(47, 107, 79, 0.15);
+}
+
+.umpan {
+    margin-top: 14px;
+}
+
+.umpan.benar,
+.umpan.salah,
+.umpan.info {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 5px solid;
+}
+
+.umpan.benar { background-color: #dcfce7; color: #166534; }
+.umpan.salah { background-color: #fee2e2; color: #991b1b; }
+.umpan.info  { background-color: #fef9c3; color: #854d0e; }
+
+/* ---------- 15. CHART.JS ---------- */
+.chart-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin: 16px auto;
+}
+
+.chart-kecil {
+    max-width: 320px;
+}
+
+/* ---------- 16. PROGRES ---------- */
+.daftar-topik {
+    list-style: none;
+    padding: 0 !important;
+    margin-top: 18px;
+}
+
+.daftar-topik li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    background: var(--warna-rumus);
+}
+
+.daftar-topik a {
+    color: var(--warna-teks);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.daftar-topik .st {
+    font-size: .8rem;
+    font-weight: 800;
+    color: var(--warna-teks-lembut);
+}
+
+.daftar-topik .st.ok {
+    color: var(--warna-utama);
+}
+
+.btn-selesai {
+    margin-top: 10px;
+    background: transparent;
+    color: var(--warna-utama);
+}
+
+.btn-selesai.ok {
+    background: #2f6b4f;
+    color: #fffaf0;
+}
+
+/* ---------- 17. FOOTER ---------- */
+.footer {
+    background: transparent;
+    color: var(--warna-teks-lembut);
+    text-align: center;
+    padding: 22px 20px;
+    font-size: 0.9rem;
+}
+
+/* ---------- 18. RESPONSIF ---------- */
+@media (max-width: 860px) {
+    #menu-btn {
+        display: block;
+    }
+
+    #sidebar {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        margin: 0;
+        padding: 10px 16px 14px;
+        background: var(--warna-kartu);
+        border-bottom: 1px solid var(--warna-garis);
+    }
+
+    #sidebar.buka {
+        display: flex;
+    }
+
+    .hero,
+    .dua-kolom {
+        grid-template-columns: 1fr;
+    }
+
+    .ubin {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .topbar {
+        padding: 10px 16px;
+    }
+
+    .content {
+        padding: 18px 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 16px;
+    }
+
+    .kartu {
+        padding: 20px 18px;
+    }
+
+    .rumus {
+        font-size: 1.05rem;
+        padding: 12px 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ubin {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+    </style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#beranda"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2f6b4f"/><path d="M8 31L32 9" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/><circle cx="12" cy="27" r="3.5" fill="#d9a441"/><circle cx="28" cy="13" r="3.5" fill="#d9a441"/></svg><span>Jejak Garis</span></a>
+<button type="button" id="menu-btn" aria-label="Buka menu">☰</button>
+<nav id="sidebar"><a href="#beranda" data-route="beranda">Beranda</a><a href="#materi" data-route="materi">Materi</a><a href="#eksplorasi" data-route="eksplorasi">Eksplorasi Grafik</a><a href="#contoh" data-route="contoh">Contoh Soal</a><a href="#latihan" data-route="latihan">Latihan Soal</a><a href="#tantangan" data-route="tantangan">Kuis Gradien</a><a href="#progres" data-route="progres">Progres Belajar</a></nav></header>
+<span id="crumb" hidden></span>
+<main class="content">
+
+<!-- ================= BERANDA ================= -->
+<section class="view" data-view="beranda">
+<div class="hero"><div class="hero-teks"><h1>Garis lurus, selangkah demi selangkah.</h1><p class="tagline">Mulai dari titik, hitung gradien, sampai menyusun persamaan. Semuanya bisa kamu geser dan coba sendiri.</p><div class="aksi"><a class="btn btn-besar" href="#materi">Mulai dari materi</a><a class="btn btn-sekunder btn-besar" href="#eksplorasi">Coba grafik</a></div></div>
+<svg viewBox="0 0 420 330" class="hero-gbr" role="img" aria-label="Garis lurus y = 2x + 1 pada bidang koordinat">
+<rect x="4" y="4" width="412" height="322" rx="26" fill="#fffaf0" stroke="#e3d5b8" stroke-width="3"/>
+<g stroke="#efe4cb" stroke-width="2"><path d="M60 50v240M110 50v240M160 50v240M260 50v240M310 50v240M360 50v240M30 90h360M30 140h360M30 190h360M30 240h360"/></g>
+<path d="M30 290h370M210 40v270" stroke="#3b2f22" stroke-width="3" stroke-linecap="round"/>
+<path d="M130 330L290 10" stroke="#2f6b4f" stroke-width="7" stroke-linecap="round"/>
+<path d="M235 240h50v-100" stroke="#d9a441" stroke-width="3" stroke-dasharray="7 5" fill="none" transform="translate(-50 50)"/>
+<circle cx="210" cy="190" r="10" fill="#2f6b4f" stroke="#fffaf0" stroke-width="3"/><circle cx="260" cy="90" r="10" fill="#c2410c" stroke="#fffaf0" stroke-width="3"/>
+<text x="222" y="212" font-family="Nunito,Arial" font-size="15" font-weight="800" fill="#3b2f22">(0, 1)</text><text x="274" y="84" font-family="Nunito,Arial" font-size="15" font-weight="800" fill="#3b2f22">(1, 3)</text>
+<text x="240" y="238" font-family="Nunito,Arial" font-size="14" font-weight="700" fill="#a16207">maju 1</text><text x="266" y="144" font-family="Nunito,Arial" font-size="14" font-weight="700" fill="#a16207">naik 2</text>
+<rect x="28" y="28" width="120" height="38" rx="19" fill="#2f6b4f"/><text x="88" y="53" text-anchor="middle" font-family="Cambria Math,serif" font-size="19" font-weight="700" fill="#fffaf0">y = 2x + 1</text></svg></div>
+<div class="dua-kolom"><div class="kartu mini"><h3>Progres belajarmu</h3><div class="baris-progres"><div class="ring"><span>0%</span></div><div><p class="progres-teks"></p><a class="btn btn-kecil" href="#progres">Lihat detail</a></div></div></div>
+<div class="kartu mini kutip"><p>“Dua titik cukup untuk menentukan satu garis. Mulailah dari yang kecil.”</p></div></div>
+<h2 class="judul-bagian">Mau belajar apa hari ini?</h2>
+<div class="ubin"><a href="#materi"><b>Materi</b><span>Konsep dasar sampai rumus persamaan garis.</span></a><a href="#eksplorasi"><b>Eksplorasi Grafik</b><span>Geser titik dan slider, lihat garisnya berubah.</span></a><a href="#contoh"><b>Contoh Soal</b><span>Penyelesaian langkah demi langkah.</span></a><a href="#latihan"><b>Latihan Soal</b><span>Kerjakan dan kirim jawabanmu.</span></a><a href="#tantangan"><b>Kuis Gradien</b><span>Soal acak untuk menguji pemahamanmu.</span></a><a href="#progres"><b>Progres Belajar</b><span>Catat materi yang sudah selesai.</span></a></div>
+</section>
+
+<!-- ================= MATERI ================= -->
+<section class="view" data-view="materi" hidden>
+<div class="judul-halaman"><h1>Materi</h1><p>Konsep dasar sampai rumus persamaan garis.</p></div>
+<section id="tujuan" class="kartu" data-materi="Tujuan Pembelajaran">
+    <h2>Tujuan Pembelajaran</h2>
+    <p>Setelah mempelajari materi ini, siswa diharapkan mampu:</p>
+    <ol>
+        <li>Menjelaskan pengertian garis lurus pada bidang koordinat.</li>
+        <li>Menentukan gradien suatu garis lurus.</li>
+        <li>Menentukan persamaan garis lurus.</li>
+        <li>Menyelesaikan masalah kontekstual yang berkaitan dengan garis lurus.</li>
+    </ol>
+</section>
+<section id="pengertian" class="kartu" data-materi="Pengertian Garis Lurus">
+    <h2>Pengertian Garis Lurus</h2>
+    <p>Garis lurus adalah kumpulan titik-titik yang membentuk lintasan lurus dan dapat digambarkan pada bidang koordinat Kartesius (sumbu-x dan sumbu-y).</p>
+    <p>Contoh titik pada bidang koordinat:</p>
+    <div class="tabel-wrap"><table>
+        <thead><tr><th>Titik</th><th>Koordinat (x, y)</th></tr></thead>
+        <tbody>
+            <tr><td>A</td><td>(0, 1)</td></tr>
+            <tr><td>B</td><td>(1, 3)</td></tr>
+            <tr><td>C</td><td>(2, 5)</td></tr>
+        </tbody>
+    </table></div>
+</section>
+<section id="gradien" class="kartu" data-materi="Gradien">
+    <h2>Gradien</h2>
+    <p>Gradien (kemiringan) adalah ukuran kemiringan suatu garis. Gradien dilambangkan dengan <strong>m</strong>.</p>
+    <p>Jika garis melalui titik (x<sub>1</sub>, y<sub>1</sub>) dan (x<sub>2</sub>, y<sub>2</sub>), maka:</p>
+    <div class="rumus">m = (y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>)</div>
+    <h3>Jenis Gradien</h3>
+    <ul class="daftar-jenis">
+        <li><span class="tag tag-hijau">m &gt; 0</span> Garis miring ke kanan atas</li>
+        <li><span class="tag tag-merah">m &lt; 0</span> Garis miring ke kanan bawah</li>
+        <li><span class="tag tag-biru">m = 0</span> Garis mendatar (horizontal)</li>
+        <li><span class="tag tag-abu">tak terdefinisi</span> Garis tegak (vertikal)</li>
+    </ul>
+</section>
+<section id="persamaan" class="kartu" data-materi="Persamaan Garis">
+    <h2>Persamaan Garis Lurus</h2>
+    <h3>1. Bentuk Umum</h3>
+    <div class="rumus">y = mx + c</div>
+    <p>dengan m adalah gradien dan c adalah titik potong garis terhadap sumbu-y.</p>
+    <h3>2. Melalui Titik (x<sub>1</sub>, y<sub>1</sub>) dengan Gradien m</h3>
+    <div class="rumus">y − y<sub>1</sub> = m(x − x<sub>1</sub>)</div>
+    <h3>3. Melalui Dua Titik</h3>
+    <div class="rumus">(y − y<sub>1</sub>) / (y<sub>2</sub> − y<sub>1</sub>) = (x − x<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>)</div>
+</section>
+</section>
+
+<!-- ================= EKSPLORASI ================= -->
+<section class="view" data-view="eksplorasi" hidden>
+<div class="judul-halaman"><h1>Eksplorasi Grafik</h1><p>Geser titik dan slider, lihat garisnya berubah.</p></div>
+<section id="grafik" class="kartu" data-materi="Grafik Interaktif">
+    <h2>Grafik Interaktif</h2>
+    <p>Gunakan grafik di bawah ini untuk melihat bagaimana gradien dan titik memengaruhi bentuk garis lurus.</p>
+    <div class="tab">
+        <button type="button" class="tab-btn aktif" data-mode="slider">Atur m dan c</button>
+        <button type="button" class="tab-btn" data-mode="titik">Geser Titik A dan B</button>
+    </div>
+    <div id="panel-slider" class="panel">
+        <div class="kontrol">
+            <label for="slider-m">Gradien (m): <output id="nilai-m">1</output></label>
+            <input type="range" id="slider-m" min="-5" max="5" step="0.5" value="1">
+        </div>
+        <div class="kontrol">
+            <label for="slider-c">Titik potong sumbu-y (c): <output id="nilai-c">0</output></label>
+            <input type="range" id="slider-c" min="-8" max="8" step="1" value="0">
+        </div>
+    </div>
+    <div id="panel-titik" class="panel" hidden>
+        <p class="petunjuk">Seret titik <strong>A</strong> (biru) dan titik <strong>B</strong> (merah) dengan mouse atau jari. Garis, gradien, dan persamaannya dihitung otomatis.</p>
+    </div>
+    <svg id="grafik-svg" viewBox="0 0 600 600" role="img" aria-label="Grafik garis lurus pada bidang koordinat"></svg>
+    <div class="rumus" id="hasil-persamaan" aria-live="polite"></div>
+    <p id="hasil-info" aria-live="polite"></p>
+</section>
+<section id="konteks" class="kartu">
+    <h2>Grafik Masalah Kontekstual</h2>
+    <p>Sebuah taksi online menarik <strong>tarif awal</strong> (c) dan <strong>tarif per kilometer</strong> (m). Ubah nilainya, lalu amati grafik biaya (y) terhadap jarak (x).</p>
+    <div class="panel">
+        <div class="kontrol">
+            <label for="tarif-awal">Tarif awal (c): Rp<output id="nilai-tarif-awal">5.000</output></label>
+            <input type="range" id="tarif-awal" min="0" max="15000" step="1000" value="5000">
+        </div>
+        <div class="kontrol">
+            <label for="tarif-km">Tarif per km (m): Rp<output id="nilai-tarif-km">3.000</output></label>
+            <input type="range" id="tarif-km" min="1000" max="6000" step="500" value="3000">
+        </div>
+        <div class="kontrol">
+            <label for="tarif-jarak">Jarak tempuh (x): <output id="nilai-tarif-jarak">5</output> km</label>
+            <input type="range" id="tarif-jarak" min="0" max="20" step="1" value="5">
+        </div>
+    </div>
+    <div class="chart-wrap">
+        <canvas id="chart-taksi" role="img" aria-label="Grafik biaya taksi online terhadap jarak tempuh"></canvas>
+    </div>
+    <div class="rumus" id="taksi-persamaan" aria-live="polite"></div>
+    <p id="taksi-info" aria-live="polite"></p>
+</section>
+</section>
+
+<!-- ================= CONTOH SOAL ================= -->
+<section class="view" data-view="contoh" hidden>
+<div class="judul-halaman"><h1>Contoh Soal</h1><p>Penyelesaian langkah demi langkah.</p></div>
+<section id="contoh" class="kartu" data-materi="Contoh Soal">
+    <h2>Contoh Soal</h2>
+    <div class="contoh">
+        <h3>Contoh 1</h3>
+        <p>Tentukan gradien garis yang melalui titik A(1, 2) dan B(3, 8).</p>
+        <button type="button" class="btn btn-solusi">Lihat Penyelesaian</button>
+        <div class="solusi" hidden>
+            <p class="penyelesaian">Penyelesaian:</p>
+            <p>m = (8 − 2) / (3 − 1)<br>m = 6 / 2<br>m = 3</p>
+            <p>Jadi, gradien garis tersebut adalah <strong>3</strong>.</p>
+        </div>
+    </div>
+    <div class="contoh">
+        <h3>Contoh 2</h3>
+        <p>Tentukan persamaan garis yang bergradien 2 dan melalui titik (1, 4).</p>
+        <button type="button" class="btn btn-solusi">Lihat Penyelesaian</button>
+        <div class="solusi" hidden>
+            <p class="penyelesaian">Penyelesaian:</p>
+            <p>y − 4 = 2(x − 1)<br>y − 4 = 2x − 2<br>y = 2x + 2</p>
+            <p>Jadi, persamaan garisnya adalah <strong>y = 2x + 2</strong>.</p>
+        </div>
+    </div>
+</section>
+</section>
+
+<!-- ================= LATIHAN (INTERAKTIF) ================= -->
+<section class="view" data-view="latihan" hidden>
+<div class="judul-halaman"><h1>Latihan Soal</h1><p>Kerjakan, periksa jawabanmu, lalu kirim hasilnya ke guru.</p></div>
+<section id="latihan" class="kartu">
+    <h2>Latihan Soal Interaktif</h2>
+    <p>Isi gradien (m) dan konstanta (c) untuk setiap soal. Klik <strong>Periksa Jawaban</strong> untuk mengetahui benar atau salah.</p>
+    <div id="soal-container">
+        <div class="soal-item" data-no="1">
+            <h3>Soal 1</h3>
+            <p>Tentukan gradien garis yang melalui titik P(2, 1) dan Q(4, 7).</p>
+            <div class="input-group">
+                <label>Gradien (m)</label>
+                <input type="text" class="input-m" placeholder="contoh: 3 atau 3/1">
+            </div>
+            <div class="feedback-soal"></div>
+        </div>
+        <div class="soal-item" data-no="2">
+            <h3>Soal 2</h3>
+            <p>Tentukan persamaan garis yang bergradien 3 dan melalui titik (0, 5).</p>
+            <div class="input-group">
+                <label>Gradien (m)</label>
+                <input type="text" class="input-m" placeholder="contoh: 3">
+            </div>
+            <div class="input-group">
+                <label>Konstanta (c)</label>
+                <input type="text" class="input-c" placeholder="contoh: 5">
+            </div>
+            <div class="feedback-soal"></div>
+        </div>
+        <div class="soal-item" data-no="3">
+            <h3>Soal 3</h3>
+            <p>Tentukan persamaan garis yang melalui titik (1, 2) dan (3, 6).</p>
+            <div class="input-group">
+                <label>Gradien (m)</label>
+                <input type="text" class="input-m" placeholder="contoh: 2">
+            </div>
+            <div class="input-group">
+                <label>Konstanta (c)</label>
+                <input type="text" class="input-c" placeholder="contoh: 0">
+            </div>
+            <div class="feedback-soal"></div>
+        </div>
+        <div class="soal-item" data-no="4">
+            <h3>Soal 4</h3>
+            <p>Sebuah taksi online menarik tarif awal Rp5.000 dan Rp3.000 per km. Buatlah persamaan garis yang menyatakan hubungan antara jarak (x) dan biaya (y).</p>
+            <div class="input-group">
+                <label>Gradien (m) – tarif per km</label>
+                <input type="text" class="input-m" placeholder="contoh: 3000">
+            </div>
+            <div class="input-group">
+                <label>Konstanta (c) – tarif awal</label>
+                <input type="text" class="input-c" placeholder="contoh: 5000">
+            </div>
+            <div class="feedback-soal"></div>
+        </div>
+    </div>
+    <div class="aksi-latihan">
+        <button type="button" id="periksa-latihan" class="btn">Periksa Jawaban</button>
+        <button type="button" id="tampilkan-jawaban" class="btn btn-sekunder">Tampilkan Jawaban Benar</button>
+        <button type="button" id="reset-latihan" class="btn btn-sekunder">Reset</button>
+        <button type="button" id="kirim-ke-guru" class="btn">📨 Kirim ke Guru</button>
+    </div>
+    <div id="skor-latihan" class="skor" style="margin-top:16px;">Skor: <strong id="nilai-skor">0</strong> dari <strong>4</strong></div>
+    <div id="laporan-kirim" style="display:none;">
+        <textarea id="teks-laporan" rows="8" readonly></textarea>
+        <button type="button" id="salin-laporan" class="btn btn-sekunder" style="margin-top:6px;">📋 Salin ke Clipboard</button>
+    </div>
+</section>
+</section>
+
+<!-- ================= KUIS GRADIEN ================= -->
+<section class="view" data-view="tantangan" hidden>
+<div class="judul-halaman"><h1>Kuis Gradien</h1><p>Soal acak untuk menguji pemahamanmu.</p></div>
+<section id="kuis" class="kartu">
+    <h2>Kuis Gradien</h2>
+    <p>Hitung gradien garis yang melalui dua titik berikut, lalu tekan <strong>Periksa</strong>. Jawaban boleh berupa bilangan bulat, pecahan (contoh: −1/2), atau desimal (contoh: 0.5).</p>
+    <p id="kuis-soal" class="kuis-soal"></p>
+    <div class="kuis-input">
+        <label for="kuis-jawaban">Jawabanmu (m)</label>
+        <input type="text" id="kuis-jawaban" placeholder="contoh: 2 atau −1/2" autocomplete="off">
+        <button type="button" id="kuis-periksa" class="btn">Periksa</button>
+        <button type="button" id="kuis-baru" class="btn btn-sekunder">Soal Baru</button>
+    </div>
+    <p id="kuis-umpan" class="umpan" aria-live="polite"></p>
+    <p class="skor">Skor: <strong id="kuis-skor">0</strong> benar dari <strong id="kuis-total">0</strong> soal</p>
+    <div class="chart-wrap chart-kecil">
+        <canvas id="chart-skor" role="img" aria-label="Diagram jawaban benar dan salah pada kuis"></canvas>
+    </div>
+</section>
+</section>
+
+<!-- ================= PROGRES ================= -->
+<section class="view" data-view="progres" hidden>
+<div class="judul-halaman"><h1>Progres Belajar</h1><p>Tandai materi yang sudah selesai.</p></div>
+<div class="kartu">
+    <div class="baris-progres"><div class="ring"><span>0%</span></div><p class="progres-teks"></p></div>
+    <ul id="daftar-topik" class="daftar-topik"></ul>
+</div>
+</section>
+
+</main>
+<footer class="footer"><p>&copy; 2026 Media Pembelajaran Matematika - Persamaan Garis Lurus</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+/* =====================================================
+   SCRIPT - Grafik Interaktif Persamaan Garis Lurus
+   ===================================================== */
+(function () {
+    'use strict';
+
+    /* ---------- 1. PENGATURAN ---------- */
+    const NS = 'http://www.w3.org/2000/svg';
+    const UKURAN = 600;
+    const MIN = -10;
+    const MAX = 10;
+    const SKALA = UKURAN / (MAX - M
